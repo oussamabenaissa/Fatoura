@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Invoice</title>
+
+<style>
+    @page {
+        size: A4;
+        margin: 40px;
+    }
+
+    body {
+        font-family: Arial, Helvetica, sans-serif;
+        color: #2c3e50;
+        font-size: 13px;
+    }
+
+    .invoice-container {
+        width: 100%;
+    }
+
+    /* HEADER */
+    .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 2px solid #3498db;
+        padding-bottom: 20px;
+        margin-bottom: 30px;
+    }
+
+    .company-info h1 {
+        margin: 0;
+        font-size: 26px;
+        color: #3498db;
+    }
+
+    .company-info p {
+        margin: 4px 0;
+        color: #555;
+    }
+
+    .invoice-info {
+        text-align: right;
+    }
+
+    .invoice-info h2 {
+        margin: 0;
+        font-size: 20px;
+    }
+
+    /* CLIENT */
+    .client-section {
+        margin-bottom: 30px;
+    }
+
+    .client-section strong {
+        color: #34495e;
+    }
+
+    /* TABLE */
+    table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    thead {
+        background-color: #3498db;
+        color: #fff;
+    }
+
+    th, td {
+        padding: 10px;
+        border-bottom: 1px solid #ddd;
+        text-align: left;
+    }
+
+    th {
+        font-weight: bold;
+        font-size: 13px;
+    }
+
+    tr {
+        page-break-inside: avoid;
+    }
+
+    .text-right {
+        text-align: right;
+    }
+
+    /* TOTALS */
+    .totals {
+        margin-top: 20px;
+        width: 40%;
+        float: right;
+    }
+
+    .totals table {
+        width: 100%;
+    }
+
+    .totals td {
+        padding: 8px;
+    }
+
+    .totals tr:last-child td {
+        font-weight: bold;
+        font-size: 15px;
+        border-top: 2px solid #3498db;
+    }
+
+    /* FOOTER */
+    .footer {
+        margin-top: 60px;
+        font-size: 11px;
+        color: #777;
+        text-align: center;
+        border-top: 1px solid #eee;
+        padding-top: 15px;
+        clear: both;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="invoice-container">
+
+    <!-- HEADER -->
+    <div class="header">
+        <div class="company-info">
+            <h1>{{company_name}}</h1>
+            <p>{{company_address}}</p>
+            <p>{{company_email}}</p>
+            <p>{{company_phone}}</p>
+        </div>
+
+        <div class="invoice-info">
+            <h2>INVOICE</h2>
+            <p><strong>No:</strong> {{invoice_number}}</p>
+            <p><strong>Date:</strong> {{invoice_date}}</p>
+        </div>
+    </div>
+
+    <!-- CLIENT -->
+    <div class="client-section">
+        <p><strong>Billed To:</strong></p>
+        <p>{{client_name}}</p>
+        <p>{{client_address}}</p>
+        <p>{{client_email}}</p>
+    </div>
+
+    <!-- ITEMS -->
+    <table>
+        <thead>
+            <tr>
+                <th>Description</th>
+                <th class="text-right">Qty</th>
+                <th class="text-right">Price</th>
+                <th class="text-right">Total</th>
+            </tr>
+        </thead>
+        <tbody>
+            {{items}}
+        </tbody>
+    </table>
+
+    <!-- TOTALS -->
+    <div class="totals">
+        <table>
+            <tr>
+                <td>Subtotal</td>
+                <td class="text-right">{{subtotal}}</td>
+            </tr>
+            <tr>
+                <td>Tax</td>
+                <td class="text-right">{{tax}}</td>
+            </tr>
+            <tr>
+                <td>Total</td>
+                <td class="text-right">{{total}}</td>
+            </tr>
+        </table>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer">
+        <p>Thank you for your business</p>
+        <p>{{company_name}} – {{company_website}}</p>
+    </div>
+
+</div>
+
+</body>
+</html>
